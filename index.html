@@ -20,38 +20,39 @@
             <p>You <em>know</em> you want to</p>
         </div>
 
-        <form action="index.html" method="submit">
+        <form action="index.html" method="post">
             <div class="form-bar">
                 <h2>Let's do this!</h1>
                 <div class="entries">
                     <div>
                         <label for="fname">First Name</label>
-                        <input type="text">
+                        <input type="text" id="fname">
                     </div>
                     <div>
                         <label for="lname">Last Name</label>
-                        <input type="text">
+                        <input type="text" id="lname">
                     </div>
                     <div>
                         <label for="email">Email</label>
-                        <input type="email">
+                        <input type="email" id="email" required>
                     </div>
                     <div>
                         <label for="phone-number">Phone Number</label>
-                        <input type="tel">
+                        <input type="tel" id="phone-number">
                     </div>
                     <div>
-                        <label for="password">Password</label>
-                        <input type="password">
+                        <label for="password1">Password</label>
+                        <input type="password" id="password1" minlength="5" required>
                     </div>
                     <div>
-                        <label for="password">Password</label>
-                        <input type="password">
+                        <label for="password2">Password</label>
+                        <input type="password" id="password2" minlength="5" required>
                     </div>
                 </div>
             </div>
 
-            <button type="submit">Submit</button>
+            <button type="submit">Create Account</button>
+            <p class="login-button">Already have an account? <a href="index.html">Log in</a></p>
         </form>
     </section>
 

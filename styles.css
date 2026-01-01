@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
 @font-face {
     font-family: Norse;
     src: url("fonts/Norse-Bold.otf");
@@ -7,6 +9,7 @@
     box-sizing: content-box;
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    min-width: 0;
 }
 
 .fern-image {
@@ -14,12 +17,16 @@
 }
 
 .image-sidebar .sidebar {
-    background-size: cover;
+    background-attachment: fixed;
+    background-size: max(35vw, 25rem, 100vh);
     flex-basis: 35vw;
+    flex-grow: 0;
     min-width: 25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: background-size 0.3s ease;
+    min-height: 100vh;
 }
 
 .fern-image p {
@@ -42,7 +49,7 @@ body {
     padding: 2rem;
     padding-left: 2.5rem;
     margin: 0rem -2.5rem;
-    color: rgb(33, 33, 33);
+    color: rgb(56, 56, 56);
 }
 
 h2 {
@@ -50,14 +57,15 @@ h2 {
 }
 
 .entries {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 4rem;
-    max-width: min-content;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    max-width: 40rem;
 }
 
-.entries label {
-    font-family: 'Courier New', Courier, monospace;
+.entries div {
+    flex: 1 1 15rem;
+    max-width: 18rem;
 }
 
 .entries div * {
@@ -65,7 +73,31 @@ h2 {
     width: 15rem;
 }
 
+label {
+    font-family: "Open Sans";
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .08rem;
+    font-size: .7rem;
+}
+
+input:invalid {
+    outline: red 1px solid;
+}
+
+input:focus {
+    box-shadow: .1rem .1rem .5rem rgba(0, 0, 0, .2);
+    outline: green 1px solid;
+}
+
 .form-bar > * {
+}
+
+.entries input {
+    margin-top: .2rem;
+    padding: .3rem .6rem;
+    border-radius: .2rem;
+    border: #d9dbde solid 1px;
 }
 
 .logo-bar {
@@ -99,12 +131,41 @@ h2 {
 }
 
 .c2a {
-    max-width: 37rem;
-    font-size: 1.2rem;
+    max-width: 46rem;
+    font-size: 1.5rem;
     font-weight: 550;
     margin-bottom: 4rem;
 }
 
 .c2a p:first-child {
     margin-bottom: 1rem;
+}
+
+button {
+    padding: .9rem 3rem;
+    background-color: #596D48;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin-top: 3rem;
+    border: none;
+    border-radius: .5rem;
+    box-shadow: .1rem .1rem .3rem rgba(0, 0, 0, .4);
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+button:hover, button:focus {
+    transform: scale(1.05);
+    background-color: #6c8358;
+}
+
+.login-button {
+    margin-top: 2rem;
+}
+
+.login-button a {
+    color: #596D48;
+    font-weight: 600;
+    text-decoration: none;
 }
