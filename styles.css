@@ -90,9 +90,6 @@ input:focus {
     outline: green 1px solid;
 }
 
-.form-bar > * {
-}
-
 .entries input {
     margin-top: .2rem;
     padding: .3rem .6rem;
